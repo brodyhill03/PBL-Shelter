@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build It Better – A Community Design Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:   #2D4A3E;
+    --yellow:  #E8C547;
+    --paper:   #F5F0E8;
+    --timber:  #8B4513;
+    --ink:     #1A1A2E;
+    --mid:     #6B7A6E;
+    --light:   #E2EDE6;
+    --white:   #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  .sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: var(--green);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 200;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-logo {
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .sidebar-logo .logo-mark {
+    width: 44px; height: 44px;
+    background: var(--yellow);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  .sidebar-logo h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+
+  .sidebar-logo p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 3px;
+  }
+
+  .nav-section-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    padding: 20px 20px 6px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    background: rgba(255,255,255,0.07);
+    color: var(--white);
+    border-left-color: var(--yellow);
+  }
+
+  .nav-link .nav-icon {
+    width: 20px; height: 20px;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .nav-link.active .nav-icon { opacity: 1; }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    margin-left: 240px;
+    flex: 1;
+    min-height: 100vh;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    min-height: 100vh;
+  }
+  .section.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green);
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 64px;
+  }
+
+  .hero-blueprint {
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    opacity: 0.18;
+  }
+
+  .blueprint-svg {
+    width: 100%; height: 100%;
+  }
+
+  .blueprint-svg path, .blueprint-svg line, .blueprint-svg rect, .blueprint-svg circle {
+    stroke: var(--yellow);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    animation: draw 3s ease forwards;
+  }
+
+  .blueprint-svg path:nth-child(2) { animation-delay: 0.3s; }
+  .blueprint-svg path:nth-child(3) { animation-delay: 0.6s; }
+  .blueprint-svg line:nth-child(4) { animation-delay: 0.9s; }
+  .blueprint-svg line:nth-child(5) { animation-delay: 1.1s; }
+  .blueprint-svg rect:nth-child(6) { animation-delay: 1.3s; }
+  .blueprint-svg circle:nth-child(7) { animation-delay: 1.5s; }
+  .blueprint-svg path:nth-child(8) { animation-delay: 1.7s; }
+
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .hero-tag {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+
+  .hero h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.08;
+    max-width: 600px;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s ease forwards;
+  }
+
+  .hero h2 span { color: var(--yellow); }
+
+  .hero-question {
+    font-family: 'Source Serif 4', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    max-width: 520px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s ease forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s ease forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--yellow);
+    color: var(--green);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 14px 26px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(232,197,71,0.4);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 26px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.5);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 40px; left: 64px;
+    display: flex;
+    gap: 40px;
+    opacity: 0;
+    animation: fadeUp 0.7s 1s ease forwards;
+  }
+
+  .stat { }
+  .stat-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCENARIO SECTION ── */
+  .scenario {
+    background: var(--white);
+    padding: 64px;
+    border-bottom: 1px solid #E0D9CE;
+  }
+
+  .section-eyebrow {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--timber);
+    margin-bottom: 10px;
+  }
+
+  .scenario h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 20px;
+    max-width: 640px;
+    line-height: 1.2;
+  }
+
+  .scenario p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #3a3a3a;
+    max-width: 680px;
+    margin-bottom: 18px;
+  }
+
+  .scenario-callout {
+    background: var(--light);
+    border-left: 4px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin: 28px 0;
+    max-width: 680px;
+  }
+
+  .scenario-callout p {
+    font-style: italic;
+    color: var(--green);
+    font-size: 16px;
+    margin: 0;
+  }
+
+  /* VIDEO PLACEHOLDER */
+  .video-placeholder {
+    background: var(--ink);
+    border-radius: 12px;
+    height: 280px;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 32px 0;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .video-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--green) 0%, #1a2e26 100%);
+    opacity: 0.85;
+  }
+
+  .play-btn {
+    width: 64px; height: 64px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .play-btn svg { margin-left: 4px; }
+
+  .video-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── PAGE HEADER (inner pages) ── */
+  .page-header {
+    background: var(--green);
+    padding: 48px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 180px; height: 180px;
+    border: 2px solid rgba(232,197,71,0.2);
+    border-radius: 50%;
+  }
+
+  .page-header::before {
+    content: '';
+    position: absolute;
+    right: 40px; top: 20px;
+    width: 80px; height: 80px;
+    border: 2px solid rgba(232,197,71,0.15);
+    border-radius: 50%;
+  }
+
+  .page-header .eyebrow {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 10px;
+  }
+
+  .page-header h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 560px;
+  }
+
+  .page-header p {
+    margin-top: 14px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  /* ── CONTENT AREA ── */
+  .content-area {
+    padding: 56px 64px;
+    max-width: 860px;
+  }
+
+  .content-area h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--green);
+    margin: 40px 0 12px;
+  }
+
+  .content-area h3:first-child { margin-top: 0; }
+
+  .content-area h4 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--timber);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 28px 0 8px;
+  }
+
+  .content-area p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 16px;
+  }
+
+  .content-area ul, .content-area ol {
+    padding-left: 22px;
+    margin-bottom: 16px;
+  }
+
+  .content-area li {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1.5px solid #E0D9CE;
+    border-radius: 10px;
+    padding: 22px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    width: 40px; height: 40px;
+    background: var(--light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+    font-size: 20px;
+  }
+
+  .card h4 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── ACTIVITY TABS ── */
+  .activity-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid #E0D9CE;
+    margin-bottom: 32px;
+  }
+
+  .act-tab {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px 24px;
+    cursor: pointer;
+    color: var(--mid);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .act-tab:hover { color: var(--green); }
+
+  .act-tab.active {
+    color: var(--green);
+    border-bottom-color: var(--yellow);
+    background: var(--light);
+    border-radius: 6px 6px 0 0;
+  }
+
+  .act-panel { display: none; }
+  .act-panel.active { display: block; }
+
+  /* ── PROCESS STEPS ── */
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 24px 0;
+    border: 1.5px solid #E0D9CE;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .step {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid #E0D9CE;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-label {
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    padding: 16px 10px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-body {
+    padding: 18px 22px;
+    flex: 1;
+  }
+
+  .step-body h5 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .step-body p {
+    font-size: 14px;
+    color: var(--mid);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ── OUTCOMES TABLE ── */
+  .outcomes-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  .outcomes-table th {
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .outcomes-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #E0D9CE;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .outcomes-table tr:nth-child(even) td { background: #f9f6f0; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-green { background: var(--light); color: var(--green); }
+  .badge-yellow { background: #FDF3C6; color: #7A6200; }
+  .badge-timber { background: #F5E8D8; color: var(--timber); }
+
+  /* ── WORK SAMPLE CARD ── */
+  .work-sample {
+    background: var(--white);
+    border: 1.5px solid #E0D9CE;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .ws-header {
+    background: var(--light);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ws-header h4 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--green);
+  }
+
+  .ws-body { padding: 24px; }
+
+  .ws-body p { font-size: 15px; line-height: 1.8; color: #333; margin-bottom: 12px; }
+
+  .ws-image-placeholder {
+    background: linear-gradient(135deg, #e8f0eb 0%, #d4e2d8 100%);
+    border-radius: 8px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 16px 0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mid);
+    gap: 8px;
+    border: 2px dashed #b8cebe;
+  }
+
+  /* ── TEACHER SECTION ── */
+  .theory-block {
+    background: var(--white);
+    border: 1.5px solid #E0D9CE;
+    border-radius: 10px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+
+  .theory-block h4 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .theory-icon {
+    width: 28px; height: 28px;
+    background: var(--light);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .theory-block p { font-size: 15px; line-height: 1.75; color: #444; margin-bottom: 10px; }
+  .theory-block p:last-child { margin-bottom: 0; }
+
+  /* ── REFERENCES ── */
+  .ref-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+  }
+
+  .ref-list li {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #555;
+    padding: 10px 0;
+    border-bottom: 1px solid #E0D9CE;
+    padding-left: 24px;
+    position: relative;
+  }
+
+  .ref-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 18px;
+    width: 8px; height: 2px;
+    background: var(--yellow);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid #E0D9CE;
+    margin: 36px 0;
+  }
+
+  /* ════════════ MOBILE TOP BAR ════════════ */
+  .mobile-topbar {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 56px;
+    background: var(--green);
+    z-index: 300;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .hamburger {
+    width: 40px; height: 40px;
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 5px; padding: 6px;
+    flex-shrink: 0;
+  }
+
+  .hamburger span {
+    display: block; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: all 0.25s;
+  }
+
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  .topbar-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px; font-weight: 800;
+    color: var(--yellow);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+
+  .drawer-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 190;
+  }
+
+  .drawer-overlay.open { display: block; }
+
+  /* ── TABLE SCROLL WRAPPER ── */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0; border-radius: 8px;
+  }
+
+  /* ws-badges flex fix */
+  .ws-badges { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+
+  /* ════════════ TABLET 769–1024 ════════════ */
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .sidebar { width: 200px; }
+    .main { margin-left: 200px; }
+    .hero { padding: 48px 40px 110px; }
+    .hero-stats { left: 40px; }
+    .scenario, .page-header { padding: 40px; }
+    .content-area { padding: 40px; }
+  }
+
+  /* ════════════ MOBILE ≤768px ════════════ */
+  @media (max-width: 768px) {
+    .mobile-topbar { display: flex; }
+    .sidebar-footer { display: none; }
+    .nav-section-label { padding-top: 14px; }
+
+    /* Off-canvas drawer */
+    .sidebar {
+      width: 280px;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    .sidebar.open { transform: translateX(0); }
+
+    .main { margin-left: 0; padding-top: 56px; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 20px 90px;
+      min-height: auto;
+    }
+    .hero-blueprint { display: none; }
+    .hero h2 { font-size: clamp(26px, 7vw, 36px); }
+    .hero-question { font-size: 16px; margin-bottom: 28px; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-ghost { justify-content: center; width: 100%; }
+    .hero-stats {
+      position: static;
+      margin-top: 32px; gap: 24px;
+      opacity: 1; animation: none;
+    }
+
+    /* Scenario */
+    .scenario { padding: 28px 20px; }
+    .scenario p { font-size: 16px; }
+    .scenario-callout { padding: 14px 16px; }
+    .video-placeholder { height: 170px; }
+    .video-label { font-size: 12px; }
+
+    /* Page header */
+    .page-header { padding: 28px 20px; }
+    .page-header::after, .page-header::before { display: none; }
+    .page-header h2 { font-size: clamp(20px, 6vw, 28px); }
+    .page-header p { font-size: 14px; margin-top: 8px; }
+
+    /* Content */
+    .content-area { padding: 28px 20px; }
+    .content-area h3 { font-size: 20px; margin-top: 32px; }
+
+    /* Cards: single column */
+    .card-grid { grid-template-columns: 1fr; gap: 12px; }
+
+    /* Activity tabs: scrollable row */
+    .activity-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .activity-tabs::-webkit-scrollbar { display: none; }
+    .act-tab { padding: 10px 14px; font-size: 12px; white-space: nowrap; }
+
+    /* Process steps: label on top */
+    .step { flex-direction: column; }
+    .step-label {
+      writing-mode: horizontal-tb;
+      text-orientation: mixed;
+      min-width: auto; padding: 8px 14px;
+      justify-content: flex-start;
+      font-size: 10px;
+    }
+    .step-body { padding: 14px 16px; }
+
+    /* Work samples */
+    .ws-header { flex-direction: column; }
+    .ws-body { padding: 16px; }
+    .ws-image-placeholder { height: 140px; font-size: 12px; }
+
+    /* Theory blocks */
+    .theory-block { padding: 16px; }
+    .theory-block h4 { font-size: 14px; }
+
+    /* Nav links: bigger tap targets */
+    .nav-link { padding: 13px 20px; }
+  }
+
+  /* ════════════ VERY SMALL ≤380px ════════════ */
+  @media (max-width: 380px) {
+    .hero { padding: 28px 16px 70px; }
+    .scenario, .content-area { padding: 22px 16px; }
+    .page-header { padding: 22px 16px; }
+    .ws-body { padding: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ MOBILE TOP BAR ══ -->
+<div class="mobile-topbar" id="mobileTopbar">
+  <button class="hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Open navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="topbar-title">🏗 Build It Better</span>
+</div>
+
+<!-- Drawer overlay -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+
+<!-- ══ SIDEBAR ══ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">🏗</div>
+    <h1>Build It Better</h1>
+    <p>Stage 3 · Design & Technology</p>
+  </div>
+
+  <span class="nav-section-label">Student Sections</span>
+  <a class="nav-link active" onclick="showSection('home')">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    Welcome
+  </a>
+  <a class="nav-link" onclick="showSection('assessment')">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Assessment Task
+  </a>
+  <a class="nav-link" onclick="showSection('inquiry')">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+    Sustained Inquiry
+  </a>
+  <a class="nav-link" onclick="showSection('samples')">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Work Samples
+  </a>
+
+  <span class="nav-section-label">Teacher Section</span>
+  <a class="nav-link" onclick="showSection('teacher')">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    Teacher Background
+  </a>
+  <a class="nav-link" onclick="showSection('reflection')">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Part B – Reflection
+  </a>
+  <a class="nav-link" onclick="showSection('references')">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    References
+  </a>
+
+  <div class="sidebar-footer">NSW NESA Science & Technology K–6 · Material World · Stage 3</div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <!-- ══ SECTION 1: HOME ══ -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <!-- Blueprint animation -->
+      <div class="hero-blueprint">
+        <svg class="blueprint-svg" viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shelter outline -->
+          <path d="M80 400 L80 200 L250 80 L420 200 L420 400 Z"/>
+          <!-- Roof details -->
+          <path d="M80 200 L420 200"/>
+          <path d="M250 80 L250 400"/>
+          <!-- Windows -->
+          <rect x="130" y="240" width="80" height="70"/>
+          <rect x="290" y="240" width="80" height="70"/>
+          <!-- Door -->
+          <rect x="195" y="310" width="110" height="90"/>
+          <!-- Dimension lines -->
+          <line x1="60" y1="200" x2="60" y2="400"/>
+          <line x1="50" y1="200" x2="70" y2="200"/>
+          <line x1="50" y1="400" x2="70" y2="400"/>
+          <line x1="80" y1="420" x2="420" y2="420"/>
+          <line x1="80" y1="410" x2="80" y2="430"/>
+          <line x1="420" y1="410" x2="420" y2="430"/>
+          <!-- Detail circles -->
+          <circle cx="250" cy="80" r="12"/>
+          <!-- Foundation line -->
+          <path d="M60 400 L440 400 L440 415 L60 415 Z"/>
+        </svg>
+      </div>
+
+      <p class="hero-tag">🏗 NSW NESA · Material World · Stage 3 PBL Project</p>
+      <h2>Can you <span>Build It Better</span> for Broken Hill?</h2>
+      <p class="hero-question">"How might we design and build a safe, sustainable bus shelter for a community that currently has none?"</p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showSection('inquiry')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5,3 19,12 5,21"/></svg>
+          Start the Challenge
+        </button>
+        <button class="btn-ghost" onclick="showSection('assessment')">
+          View Assessment Task
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">7–10</div>
+          <div class="stat-label">Hours of learning</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Design activities</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Stage 3</div>
+          <div class="stat-label">Years 5–6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenario -->
+    <div class="scenario">
+      <p class="section-eyebrow">The Real-World Problem</p>
+      <h3>A town that needs your help.</h3>
+
+      <p>Imagine living in Broken Hill, a real outback town in far western NSW. The summers are scorching. The bus is the only way many people get around. But there are no bus shelters. Elderly residents, kids, and families wait in the blazing heat or pouring rain with nowhere to stand.</p>
+
+      <div class="scenario-callout">
+        <p>"We want students to be real designers, not just people who follow instructions. A real community problem needs a real solution."</p>
+        <p style="text-align:right;font-size:13px;color:var(--mid);margin-top:6px;">PBL Challenge Brief</p>
+      </div>
+
+      <p>That's where <strong>you</strong> come in. Over the next few weeks, you'll investigate materials, test ideas, prototype a design, and present your solution to solve this problem, just like a real engineer or designer would.</p>
+
+      <!-- Launch Video -->
+      <div style="margin:32px 0;">
+        <p style="font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--timber);margin-bottom:10px;">🎬 Launch Video: Watch This First</p>
+        <a href="https://www.youtube.com/results?search_query=broken+hill+outback+australia" target="_blank" style="display:block;text-decoration:none;max-width:680px;">
+          <div style="position:relative;background:linear-gradient(135deg, var(--ink) 0%, #3a3530 100%);border-radius:12px;padding:48px 32px;box-shadow:0 4px 20px rgba(0,0,0,0.15);text-align:center;">
+            <div style="width:64px;height:64px;background:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--ink)"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+            <p style="color:var(--white);font-weight:700;font-size:16px;margin-bottom:4px;">Click to find a short clip of outback Broken Hill</p>
+            <p style="color:rgba(255,255,255,0.6);font-size:13px;margin:0;">Opens a YouTube search in a new tab</p>
+          </div>
+        </a>
+        <p style="font-size:13px;color:var(--mid);margin-top:8px;max-width:680px;">▲ <strong>Teacher note:</strong> pre-select a 2–3 minute clip showing outback heat, isolation and community life before the lesson, and link or play it directly. As students watch, pose the question: <em>who needs shelter here, and why does it matter?</em></p>
+      </div>
+
+      <!-- Launch Event -->
+      <div style="background:var(--ink);color:var(--white);border-radius:12px;padding:28px 32px;max-width:680px;margin:0 0 32px;">
+        <p style="font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--yellow);margin-bottom:12px;">🚨 Launch Event: The Council Letter</p>
+        <p style="font-size:16px;line-height:1.8;color:rgba(255,255,255,0.9);margin-bottom:14px;">Your teacher will read aloud a letter (below) written by a fictional Broken Hill Council representative. This is how your project begins, not with a textbook, but with a real request from a real-sounding community.</p>
+        <div style="background:#ffffff;border-left:4px solid var(--yellow);border-radius:8px;padding:22px 26px;font-family:'Nunito',sans-serif;font-size:16px;line-height:1.8;color:#1a1a1a;">
+          <p style="margin-bottom:12px;">Dear Young Designers,</p>
+          <p style="margin-bottom:12px;">My name is Margaret, and I coordinate services for the elderly community in Broken Hill. I'm writing to ask for your help.</p>
+          <p style="margin-bottom:12px;">Every day, residents, some in their 80s, wait in the open sun for the bus. Last summer, temperatures reached 47°C. We had three hospitalisations from heat exhaustion. We have no money for expensive structures. We need something simple, built from whatever materials can be sourced locally or recycled.</p>
+          <p style="margin-bottom:0;">Could you design something for us? We're counting on you.</p>
+          <p style="margin-top:14px;margin-bottom:0;font-weight:600;">Margaret, Broken Hill Community Services</p>
+        </div>
+        <p style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:14px;margin-bottom:0;">After hearing the letter, spend 5 minutes with a partner: <strong style="color:var(--yellow);">What do you already know? What do you need to find out? What's your first idea?</strong> Write these in your design journal.</p>
+      </div>
+
+      <hr class="divider">
+
+      <p class="section-eyebrow">Your Driving Question</p>
+      <h3 style="font-size:22px;">"How can we design a bus shelter from sustainable or recycled materials that protects people from the outback weather?"</h3>
+
+      <div class="card-grid" style="margin-top:28px;">
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h4>Investigate</h4>
+          <p>Research what materials work best and why people need shelter.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✏️</div>
+          <h4>Design</h4>
+          <p>Sketch and plan your shelter, making design decisions with evidence.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔨</div>
+          <h4>Build & Test</h4>
+          <p>Construct a scale model and test it against weather conditions.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📢</div>
+          <h4>Present</h4>
+          <p>Share your solution with the class, and explain why it works.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 2: ASSESSMENT ══ -->
+  <section id="assessment" class="section">
+    <div class="page-header">
+      <p class="eyebrow">Section 2</p>
+      <h2>Assessment Task</h2>
+      <p>What you need to do, and how your work will be assessed. Read this carefully before you begin!</p>
+    </div>
+    <div class="content-area">
+      <h3>What is the final task?</h3>
+      <p>By the end of this project, you will have designed and built a <strong>scale model bus shelter</strong> from sustainable or recycled materials. You'll also put together a <strong>design portfolio</strong> collecting your work from all three activities, and give a <strong>short oral presentation</strong> to the class explaining the choices you made and why.</p>
+
+      <div style="background:var(--light);border-left:4px solid var(--green);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0;max-width:680px;">
+        <p style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">💡 Remember the driving question</p>
+        <p style="font-size:16px;font-style:italic;color:var(--ink);margin:0;">"How can we design a bus shelter from sustainable or recycled materials that protects people from the outback weather?"</p>
+      </div>
+
+      <h3>What will you be learning?</h3>
+      <p>This project is built around three learning outcomes from the NSW Science and Technology K–6 Syllabus. Here's what they mean for <em>you</em> in this project:</p>
+      <table class="outcomes-table">
+        <thead>
+          <tr><th>Outcome</th><th>What this means for your project</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ST3-11DI</strong><br><em>Materials &amp; their properties</em></td><td>You can explain <em>why</em> you chose each material for your shelter, using evidence from your testing.</td></tr>
+          <tr><td><strong>ST3-4WS</strong><br><em>Investigating &amp; using evidence</em></td><td>You carried out a fair investigation, recorded results, and used those results to make design decisions.</td></tr>
+          <tr><td><strong>ST3-5WT</strong><br><em>Working technologically</em></td><td>Your design portfolio shows the full process: identifying a need, researching, planning, producing, testing and evaluating.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>How will your work be assessed?</h3>
+      <p>Your work will be assessed across three components. Read the success criteria below so you know exactly what your teacher is looking for.</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">📁</div>
+          <h4>Design Portfolio</h4>
+          <p>Your collection of work from all three activities: journal, sketches, test results and reflections.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h4>Scale Model</h4>
+          <p>A physical model of your shelter, built from sustainable or recycled materials to an appropriate scale.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎤</div>
+          <h4>Oral Presentation</h4>
+          <p>3–5 minutes explaining your design decisions to the class. You may use your model, sketches or notes.</p>
+        </div>
+      </div>
+
+      <h3>Success Criteria: What does a good response look like?</h3>
+      <p>Use this checklist as you work through the project. If you can tick all of these off, you're on track for a strong result.</p>
+      <div style="background:var(--white);border:1.5px solid #E0D9CE;border-radius:10px;overflow:hidden;margin:18px 0;">
+        <div style="background:var(--green);padding:12px 20px;">
+          <p style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--yellow);margin:0;">📋 Success Criteria</p>
+        </div>
+        <div style="padding:18px 22px;">
+          <p style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--timber);margin-bottom:10px;">MATERIALS KNOWLEDGE (ST3-11DI)</p>
+          <ul style="margin-bottom:18px;">
+            <li>I can name at least 4 materials and describe their key properties (strength, waterproofing, heat resistance)</li>
+            <li>I can explain why I chose each material for a specific part of my shelter, using evidence from my testing</li>
+            <li>I can explain what makes my chosen materials a sustainable or eco-friendly choice</li>
+          </ul>
+          <p style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--timber);margin-bottom:10px;">INVESTIGATION SKILLS (ST3-4WS)</p>
+          <ul style="margin-bottom:18px;">
+            <li>I carried out a materials test fairly, recording quantitative and qualitative results</li>
+            <li>I used my test results as evidence to justify my design decisions, not just guesses</li>
+            <li>I identified what worked and what didn't during my weather testing, and proposed at least one improvement with a reason</li>
+          </ul>
+          <p style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--timber);margin-bottom:10px;">DESIGN PROCESS (ST3-5WT)</p>
+          <ul style="margin-bottom:0;">
+            <li>My design portfolio shows every stage: identifying the need, researching, planning, producing, testing and evaluating</li>
+            <li>I produced at least 2 annotated design sketches with measurements, material labels and structural notes</li>
+            <li>My oral presentation explains the key design decisions I made and connects them back to the community's needs</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Submission Instructions</h3>
+      <p>All parts of your project are due on the date your teacher announces. Make sure you hand in <strong>everything listed below</strong>; missing one item will affect your result. Your scale model must be brought to school on the due date. Your portfolio items should be placed inside your design folder in order.</p>
+
+      <h4>Submission Checklist</h4>
+      <ul>
+        <li>✅ <strong>Activity 1</strong>: Materials investigation journal (completed comparison table + justification paragraph)</li>
+        <li>✅ <strong>Activity 2</strong>: At least 2 annotated design sketches with material labels, measurements and PMI evaluation notes</li>
+        <li>✅ <strong>Activity 3</strong>: Completed prototype test results sheet and written improvement report</li>
+        <li>✅ <strong>Final scale model</strong>: built from sustainable or recycled materials; brought to school by the due date</li>
+        <li>✅ <strong>Oral presentation</strong>: 3 to 5 minutes explaining your design decisions; you may use visuals, your model or notes</li>
+      </ul>
+
+      <h3>Scaffolds &amp; Templates to Help You</h3>
+      <p>Not sure where to start? These tools are here to support you. You do not have to use all of them, but students who do tend to produce stronger work.</p>
+
+      <!-- Scaffold 1: Materials Journal Template -->
+      <div style="background:var(--white);border:1.5px solid #E0D9CE;border-radius:10px;overflow:hidden;margin:18px 0;">
+        <div style="background:var(--light);padding:12px 20px;display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">📋</span>
+          <strong style="font-family:'Nunito',sans-serif;color:var(--green);">Template 1: Materials Investigation Journal</strong>
+        </div>
+        <div style="padding:16px 20px;">
+          <p style="font-size:14px;margin-bottom:10px;">Copy this table into your design journal and fill it in as you test each material in Activity 1.</p>
+          <div class="table-wrap">
+            <table class="outcomes-table" style="min-width:520px;">
+              <thead>
+                <tr><th>Material</th><th>Strength (1–5)</th><th>Waterproof? (Y/N)</th><th>Heat resistance (1–5)</th><th>Eco-friendly?</th><th>Best used for…</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Corrugated cardboard</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>Aluminium foil</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>Hessian fabric</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>Recycled plastic sheeting</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>Balsa wood</td><td></td><td></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scaffold 2: PMI Template -->
+      <div style="background:var(--white);border:1.5px solid #E0D9CE;border-radius:10px;overflow:hidden;margin:18px 0;">
+        <div style="background:var(--light);padding:12px 20px;display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">✏️</span>
+          <strong style="font-family:'Nunito',sans-serif;color:var(--green);">Template 2: PMI Design Evaluation (Activity 2)</strong>
+        </div>
+        <div style="padding:16px 20px;">
+          <p style="font-size:14px;margin-bottom:10px;">For each of your top 2 designs, fill in this PMI table to help you decide which to develop further.</p>
+          <div class="table-wrap">
+            <table class="outcomes-table" style="min-width:420px;">
+              <thead>
+                <tr><th></th><th>➕ Plus (what's good)</th><th>➖ Minus (what might not work)</th><th>💡 Interesting (what's worth exploring)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Design 1</strong></td><td></td><td></td><td></td></tr>
+                <tr><td><strong>Design 2</strong></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🔗</div>
+          <h4>Research Starting Point</h4>
+          <p><a href="https://www.abc.net.au/education" target="_blank" style="color:var(--green); font-weight:600;">ABC Education – Science &amp; Technology →</a></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏗</div>
+          <h4>How Structures Are Built</h4>
+          <p><a href="https://www.youtube.com/watch?v=zwNhEOmNxRo" target="_blank" style="color:var(--green); font-weight:600;">YouTube – What is Structural Engineering? (for kids) →</a></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">♻️</div>
+          <h4>Sustainable Materials Guide</h4>
+          <p><a href="https://www.csiro.au/en/education/resources" target="_blank" style="color:var(--green); font-weight:600;">CSIRO Education Resources →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 3: SUSTAINED INQUIRY ══ -->
+  <section id="inquiry" class="section">
+    <div class="page-header">
+      <p class="eyebrow">Section 3</p>
+      <h2>Sustained Inquiry: The Three Activities</h2>
+      <p>Work through each activity in order. Each one builds on the last and brings you closer to your final design.</p>
+    </div>
+    <div class="content-area">
+      <div class="activity-tabs">
+        <button class="act-tab active" onclick="showActivity('act1')">Activity 1 – Investigate</button>
+        <button class="act-tab" onclick="showActivity('act2')">Activity 2 – Design</button>
+        <button class="act-tab" onclick="showActivity('act3')">Activity 3 – Build & Evaluate</button>
+      </div>
+
+      <!-- ACTIVITY 1 -->
+      <div id="act1" class="act-panel active">
+        <p class="section-eyebrow">Identifying & Defining · Approx. 2–3 sessions</p>
+        <h3>Activity 1: What Makes a Good Material?</h3>
+        <p>Before you can design anything, you need to become a materials expert. In this activity, you'll investigate the properties of different materials and decide which ones would work best for your shelter.</p>
+
+        <h4>Knowledge & Understanding</h4>
+        <ul>
+          <li>Properties of materials: strength, flexibility, waterproofing, durability, heat resistance</li>
+          <li>Sustainability: what makes a material recyclable or environmentally friendly?</li>
+          <li>How materials are used in real buildings and structures</li>
+          <li>The difference between natural and manufactured materials</li>
+        </ul>
+
+        <h4>Process & Production Skills</h4>
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-label">Identify</div>
+            <div class="step-body">
+              <h5>Pose the design challenge</h5>
+              <p>Students review the driving question and identify what they need to find out about materials before they can design a shelter.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Research</div>
+            <div class="step-body">
+              <h5>Materials investigation journal</h5>
+              <p>Test 4–5 sample materials (cardboard, foil, fabric, plastic, balsa wood) for strength, water resistance and heat retention. Record results in a structured journal.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Analyse</div>
+            <div class="step-body">
+              <h5>Materials comparison table</h5>
+              <p>Compare findings with a partner. Discuss which materials would, and wouldn't, work for an outback bus shelter, using evidence from testing.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Reflect</div>
+            <div class="step-body">
+              <h5>Sustainability check</h5>
+              <p>Students choose their top 2 materials and write a short justification explaining why they are sustainable choices for a real community project.</p>
+            </div>
+          </div>
+        </div>
+
+        <h4>Curriculum Links</h4>
+        <p><span class="badge badge-green">ST3-11DI</span> &nbsp;<span class="badge badge-timber">Material World</span></p>
+        <p style="margin-top:10px;">Useful resources: <a href="https://www.abc.net.au/education" target="_blank" style="color:var(--green);font-weight:600;">ABC Education – Materials & Science →</a></p>
+      </div>
+
+      <!-- ACTIVITY 2 -->
+      <div id="act2" class="act-panel">
+        <p class="section-eyebrow">Research & Planning · Approx. 2–3 sessions</p>
+        <h3>Activity 2: Design Your Shelter</h3>
+        <p>Using what you discovered about materials, it's time to put your design thinking into action. You'll sketch multiple ideas, evaluate them, and develop your best concept into a detailed annotated plan.</p>
+
+        <h4>Knowledge & Understanding</h4>
+        <ul>
+          <li>Design Thinking process: empathise, define, ideate, prototype</li>
+          <li>How to annotate a design drawing (labels, measurements, material notes)</li>
+          <li>Structural features of shelters: load-bearing, weatherproofing, access</li>
+          <li>Understanding the user's needs: who will use this shelter and when?</li>
+        </ul>
+
+        <h4>Process & Production Skills</h4>
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-label">Empathise</div>
+            <div class="step-body">
+              <h5>User profile activity</h5>
+              <p>Students create a "user card" for 2 types of shelter users (e.g. elderly resident, school student) and list what each person needs.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Ideate</div>
+            <div class="step-body">
+              <h5>Rapid sketching: 5 ideas in 10 minutes</h5>
+              <p>Students sketch 5 rough shelter concepts without judging ideas. Each sketch should show a different shape or structural approach.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Evaluate</div>
+            <div class="step-body">
+              <h5>PMI (Plus, Minus, Interesting) on top 2 designs</h5>
+              <p>Students apply PMI thinking to their two favourite sketches and justify which to develop further.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Develop</div>
+            <div class="step-body">
+              <h5>Annotated design drawing</h5>
+              <p>Students produce a detailed annotated sketch of their chosen design, including: material choices with justification, measurements at scale, structural features labelled.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Critique</div>
+            <div class="step-body">
+              <h5>Peer feedback: Two Stars and a Wish</h5>
+              <p>Students share their annotated design with a partner. Using the "Two Stars and a Wish" protocol, the partner identifies two specific strengths and one area for improvement. The designer records the feedback and decides whether to act on it, with a written reason either way.</p>
+            </div>
+          </div>
+        </div>
+
+        <h4>Curriculum Links</h4>
+        <p><span class="badge badge-green">ST3-5WT</span> &nbsp;<span class="badge badge-yellow">Design & Production</span></p>
+        <p style="margin-top:10px;">Useful resources: <a href="https://www.designcouncil.org.uk/resources/the-double-diamond/" target="_blank" style="color:var(--green);font-weight:600;">Design Council – Double Diamond →</a> &nbsp;|&nbsp; <a href="https://www.youtube.com/watch?v=_r0VX-aU_T8" target="_blank" style="color:var(--green);font-weight:600;">YouTube – Design Thinking explained for kids →</a></p>
+      </div>
+
+      <!-- ACTIVITY 3 -->
+      <div id="act3" class="act-panel">
+        <p class="section-eyebrow">Producing & Implementing · Testing & Evaluating · Approx. 3–4 sessions</p>
+        <h3>Activity 3: Build, Test, Improve</h3>
+        <p>Now comes the exciting part: you'll construct a scale model of your shelter from your chosen materials, test it against simulated weather, and improve your design based on what you discover.</p>
+
+        <h4>Knowledge & Understanding</h4>
+        <ul>
+          <li>How to construct a stable structure using joining and fastening techniques</li>
+          <li>Testing and evaluation as part of the design cycle</li>
+          <li>Scale models and how they represent real-world designs</li>
+          <li>Iteration: why improving a design based on evidence is essential to good engineering</li>
+        </ul>
+
+        <h4>Process & Production Skills</h4>
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-label">Plan</div>
+            <div class="step-body">
+              <h5>Materials list & construction plan</h5>
+              <p>Students list every material they need and write step-by-step build instructions before touching any materials.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Produce</div>
+            <div class="step-body">
+              <h5>Build the model</h5>
+              <p>Students construct their scale model using their planned materials. Teacher circulates for safety checks and to ask probing questions.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Test</div>
+            <div class="step-body">
+              <h5>Simulated weather testing</h5>
+              <p>Models are tested using a spray bottle (rain), heat lamp (sun) and fan (wind). Students record what held up and what failed using a structured observation sheet.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Evaluate</div>
+            <div class="step-body">
+              <h5>Reflection & improvement report</h5>
+              <p>Students write a short evaluation: What worked? What would I change? How does my design meet the community's need? Includes at least one proposed design improvement with justification.</p>
+            </div>
+          </div>
+        </div>
+
+        <h4>Curriculum Links</h4>
+        <p><span class="badge badge-green">ST3-4WS</span> &nbsp;<span class="badge badge-green">ST3-5WT</span> &nbsp;<span class="badge badge-yellow">Design & Production</span></p>
+        <p style="margin-top:10px;">Useful resources: <a href="https://www.youtube.com/watch?v=zwNhEOmNxRo" target="_blank" style="color:var(--green);font-weight:600;">YouTube – What is Structural Engineering? (for kids) →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 4: WORK SAMPLES ══ -->
+  <section id="samples" class="section">
+    <div class="page-header">
+      <p class="eyebrow">Section 4</p>
+      <h2>Work Samples</h2>
+      <p>These are examples of strong student responses. Aim for this level of detail and thinking in your own work.</p>
+    </div>
+    <div class="content-area">
+      <div style="background:var(--light);border:1.5px solid #E0D9CE;border-radius:10px;padding:20px 24px;margin-bottom:28px;">
+        <p style="font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--timber);margin-bottom:8px;">📌 Note for Teachers</p>
+        <p style="font-size:15px;line-height:1.75;color:#333;margin-bottom:8px;">The three work samples below represent <strong>above satisfactory</strong> student responses to each activity. They are intended to be shared with students as exemplars, and with teachers as evidence of the standard expected at Stage 3.</p>
+        <p style="font-size:15px;line-height:1.75;color:#333;margin-bottom:0;">Assessment across the project is both <strong>formative</strong> (Activities 1 and 2: ongoing feedback, observation and portfolio review) and <strong>summative</strong> (Activity 3 evaluation report + model + oral presentation). The final product, the oral presentation and physical model, is not represented by a standalone work sample here, as it will differ for every student group. The content descriptor addressed by each sample is noted within the sample header.</p>
+      </div>
+      <p style="color:var(--mid); margin-bottom:32px;">The samples below are written from a student's perspective to help illustrate the expected quality of thinking and communication at this stage.</p>
+
+      <!-- Sample 1 -->
+      <div class="work-sample">
+        <div class="ws-header">
+          <h4>📋 Activity 1: Materials Investigation Journal</h4>
+          <div style="display:flex; gap:8px;">
+            <span class="badge badge-yellow">Formative</span>
+            <span class="badge badge-green">ST3-11DI</span>
+          </div>
+        </div>
+        <div class="ws-body">
+          <p><strong>Assessment type:</strong> <em>Assessment for learning</em> (formative). This is ongoing teacher observation and written journal review. Because it happens before the design phase, it lets the teacher identify and correct misconceptions about material properties before students commit to a design. Feedback at this stage directly shapes the quality of Activity 2.</p>
+          <div style="background:var(--light);border-radius:8px;padding:18px;margin:14px 0;overflow-x:auto;">
+            <p style="font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--timber);margin-bottom:10px;">Sample: Materials Investigation Table</p>
+            <table class="outcomes-table" style="font-size:13px;">
+              <thead><tr><th>Material</th><th>Strength (1–5)</th><th>Waterproof?</th><th>Heat resistance (1–5)</th><th>Eco-friendly?</th><th>Best used for</th></tr></thead>
+              <tbody>
+                <tr><td>Corrugated cardboard</td><td>2</td><td>No, soaked through</td><td>2</td><td>Yes (recycled)</td><td>Temporary walls only</td></tr>
+                <tr><td>Aluminium foil</td><td>1</td><td>Yes</td><td>4 (reflects heat)</td><td>Recyclable</td><td>Roof lining / heat shield</td></tr>
+                <tr><td>Hessian fabric</td><td>3</td><td>Partial</td><td>3</td><td>Yes (natural)</td><td>Side walls / ventilation</td></tr>
+                <tr><td>Recycled plastic sheeting</td><td>4</td><td>Yes</td><td>3</td><td>Recycled</td><td>Roof: best overall</td></tr>
+                <tr><td>Balsa wood</td><td>3</td><td>No</td><td>3</td><td>Sustainable timber</td><td>Frame / structure</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Example student response excerpt:</strong></p>
+          <p style="background:var(--light); padding:14px 18px; border-radius:8px; font-style:italic; font-size:15px;">"We tested corrugated cardboard, aluminium foil, hessian fabric, recycled plastic sheeting and balsa wood. The plastic sheeting was the most waterproof; water ran straight off and nothing soaked through after 30 seconds. It also reflected the heat lamp better than any other material. I would choose plastic sheeting for the roof because it protects from both rain and sun. However, I would not use it for the walls because it gets very hot on the inside when sealed. I would use hessian for ventilation gaps because it lets air in but blocks some sun."</p>
+          <p style="margin-top:14px;"><strong>Why this is above satisfactory:</strong> The student uses specific test evidence to justify material choices, makes trade-off decisions across multiple properties, and applies their findings directly to the design context without prompting.</p>
+        </div>
+      </div>
+
+      <!-- Sample 2 -->
+      <div class="work-sample">
+        <div class="ws-header">
+          <h4>✏️ Activity 2: Annotated Design Sketches</h4>
+          <div style="display:flex; gap:8px;">
+            <span class="badge badge-yellow">Formative</span>
+            <span class="badge badge-timber">Peer Assessment</span>
+            <span class="badge badge-green">ST3-5WT</span>
+          </div>
+        </div>
+        <div class="ws-body">
+          <p><strong>Assessment type:</strong> <em>Assessment for learning</em> (formative), drawing on portfolio evidence collected during the design phase, combined with structured peer feedback using the "Two Stars and a Wish" protocol. Peer feedback is itself an <em>assessment as learning</em> strategy: the reviewer develops evaluative thinking while the designer receives targeted, actionable input to improve their work before building begins.</p>
+          <div style="background:var(--light);border-radius:8px;padding:18px;margin:14px 0;">
+            <p style="font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--timber);margin-bottom:12px;">Sample: Design 2 Annotations (chosen design)</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;">
+              <div style="background:white;border-radius:6px;padding:12px;">
+                <p style="font-weight:700;margin-bottom:6px;">Structure</p>
+                <ul style="margin:0;padding-left:16px;">
+                  <li>Frame: reclaimed hardwood timber</li>
+                  <li>Roof pitch: 30° angle, facing south</li>
+                  <li>3 posts, triangulated for wind resistance</li>
+                  <li>Overall scale: 1:20</li>
+                </ul>
+              </div>
+              <div style="background:white;border-radius:6px;padding:12px;">
+                <p style="font-weight:700;margin-bottom:6px;">Materials chosen</p>
+                <ul style="margin:0;padding-left:16px;">
+                  <li>Roof: recycled corrugated plastic sheet</li>
+                  <li>Side screen: hessian (ventilation)</li>
+                  <li>Seating: recycled rubber strip</li>
+                  <li>Joins: galvanised bolts</li>
+                </ul>
+              </div>
+              <div style="background:white;border-radius:6px;padding:12px;">
+                <p style="font-weight:700;margin-bottom:6px;">User needs addressed</p>
+                <ul style="margin:0;padding-left:16px;">
+                  <li>Elderly: seating + shade on 3 sides</li>
+                  <li>Wheelchair: open front, 1.5m clearance</li>
+                  <li>All users: rain drainage away from entry</li>
+                </ul>
+              </div>
+              <div style="background:white;border-radius:6px;padding:12px;">
+                <p style="font-weight:700;margin-bottom:6px;">PMI summary (Design 2 vs Design 1)</p>
+                <ul style="margin:0;padding-left:16px;">
+                  <li>Plus: angled roof sheds rain, more shade</li>
+                  <li>Minus: harder to build than flat roof</li>
+                  <li>Interesting: could add solar panel on slope</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p><strong>Example student response excerpt:</strong></p>
+          <p style="background:var(--light); padding:14px 18px; border-radius:8px; font-style:italic; font-size:15px;">"Design 1 was a flat-roof shelter, simple to build, but I found in my PMI that rain might pool on top and it wouldn't shade from the afternoon sun. Design 2 has a 30-degree angled roof pointing south so rain slides off and it angles away from the afternoon sun. I chose Design 2. My annotations show: roof material = recycled plastic corrugated sheet, frame = reclaimed timber, seating = recycled rubber strips from old tyres. Scale 1:20. In real life the shelter would be 3m wide × 2m deep × 2.2m high at the front."</p>
+          <p style="margin-top:14px;"><strong>Why this is above satisfactory:</strong> The student demonstrates design iteration, uses PMI as a real decision-making tool (not just compliance), includes scale and explains the logic behind structural choices.</p>
+        </div>
+      </div>
+
+      <!-- Sample 3 -->
+      <div class="work-sample">
+        <div class="ws-header">
+          <h4>🔨 Activity 3: Evaluation & Improvement Report</h4>
+          <div style="display:flex; gap:8px;">
+            <span class="badge badge-timber">Summative</span>
+            <span class="badge badge-green">ST3-4WS</span>
+            <span class="badge badge-green">ST3-5WT</span>
+          </div>
+        </div>
+        <div class="ws-body">
+          <p><strong>Assessment type:</strong> <em>Assessment of learning</em> (summative). This evaluation report, combined with the physical model and oral presentation, forms the primary summative evidence for the project outcomes. Together they constitute the public product that is central to Gold Standard PBL (Larmer et al., 2015), allowing students to demonstrate learning in an authentic, multi-modal way.</p>
+          <div style="background:var(--light);border-radius:8px;padding:18px;margin:14px 0;overflow-x:auto;">
+            <p style="font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--timber);margin-bottom:10px;">Sample: Weather Testing Observation Sheet</p>
+            <table class="outcomes-table" style="font-size:13px;">
+              <thead><tr><th>Test</th><th>What happened</th><th>Pass / Fail</th><th>Proposed fix</th></tr></thead>
+              <tbody>
+                <tr><td>Rain (spray bottle, 30 sec)</td><td>Roof shed water well; front panel dripped onto seating area</td><td>Partial pass</td><td>Add 5cm overhang extension to front edge</td></tr>
+                <tr><td>Sun (heat lamp, 2 min)</td><td>Inside temp stayed lower than open air; hessian screen helped</td><td>Pass</td><td>No change needed</td></tr>
+                <tr><td>Wind (fan on high, 30 sec)</td><td>Front panel pulled away at bottom join (only 2 tape joins used)</td><td>Fail</td><td>Use cross-brace or stronger adhesive at base joins</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Example student response excerpt:</strong></p>
+          <p style="background:var(--light); padding:14px 18px; border-radius:8px; font-style:italic; font-size:15px;">"During the wind test, the front panel pulled away from the frame because I only used two tape joins. The roof stayed on well because I used four joining points and folded the plastic over the beam. If I rebuilt this, I would use a cross-brace on the front panel or use a stronger adhesive at the join points. I also learned that the angle of my roof (30°) was actually too steep; the water ran off fast (good) but the front edge dripped onto where people would sit. A shallow gutter or overhang extension would fix this. Overall my shelter meets the community need: it protects from rain and sun, it's made from recycled materials, and it could realistically be constructed for a low cost."</p>
+          <p style="margin-top:14px;"><strong>Why this is above satisfactory:</strong> The student identifies specific failure points, proposes evidence-based improvements, and explicitly connects their design back to the community need, showing systems-level thinking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 5: TEACHER ══ -->
+  <section id="teacher" class="section">
+    <div class="page-header">
+      <p class="eyebrow">Section 5 · Teacher Background</p>
+      <h2>Teacher Information & Curriculum Guide</h2>
+      <p>Everything you need to understand, adapt and extend this PBL task for your context.</p>
+    </div>
+    <div class="content-area">
+
+      <h3>Quick Reference</h3>
+      <table class="outcomes-table">
+        <tbody>
+          <tr><td><strong>Year level</strong></td><td>Stage 3, Years 5 and 6</td></tr>
+          <tr><td><strong>Curriculum</strong></td><td>NSW NESA Science and Technology K–6 Syllabus</td></tr>
+          <tr><td><strong>Strand</strong></td><td>Material World</td></tr>
+          <tr><td><strong>Focus</strong></td><td>Design and Production processes</td></tr>
+          <tr><td><strong>Duration</strong></td><td>7–10 hours across 3 activities</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Content Descriptors</h3>
+      <h4>Knowledge & Understanding</h4>
+      <p><strong>ST3-11DI:</strong> Describes how the properties of materials determine their use in a range of everyday products and environments.</p>
+      <p><em>Elaboration for this task:</em> Students compare the thermal, structural and waterproofing properties of a minimum of 4 materials through hands-on testing and select the most appropriate materials for a weather-resistant shelter structure in a hot, arid environment.</p>
+
+      <h4>Process & Production Skills</h4>
+      <p><strong>ST3-4WS:</strong> Identifies questions and makes predictions about natural phenomena, designs and conducts investigations to collect valid data, and uses evidence to evaluate findings.</p>
+      <p><em>Elaboration for this task:</em> Students design and carry out a fair materials testing investigation, record quantitative and qualitative observations, and use these findings to inform their shelter design decisions.</p>
+      <p><strong>ST3-5WT:</strong> Plans and implements a design process, selecting and using materials, tools and equipment safely to produce a designed solution.</p>
+      <p><em>Elaboration for this task:</em> Students follow the Design and Production process (identifying, researching, planning, producing, testing and evaluating) to design and construct a scale model of a bus shelter that meets defined community needs.</p>
+
+      <hr class="divider">
+
+      <h3>Learning Theory Connections</h3>
+
+      <div class="theory-block">
+        <h4><span class="theory-icon">🧩</span> Project-Based Learning (Buck Institute)</h4>
+        <p>This task is structured around the Gold Standard PBL framework (Larmer, Mergendoller & Boss, 2015). The seven essential elements are present: a challenging problem (the Broken Hill scenario), sustained inquiry (three sequenced activities), authenticity (a real community need), student voice and choice (multiple design pathways), reflection (embedded throughout activities), critique and revision (PMI + testing + evaluation), and a public product (oral presentation + model).</p>
+      </div>
+
+      <div class="theory-block">
+        <h4><span class="theory-icon">🎨</span> Design Thinking (IDEO/Stanford d.school)</h4>
+        <p>Activity 2 explicitly scaffolds the five Design Thinking phases: Empathise (user profile), Define (driving question from Section 1), Ideate (rapid sketching), Prototype (Activity 3 model), and Test (simulated weather testing). This is not decorative; Design Thinking provides the cognitive structure that turns material knowledge into a purposeful designed solution. IDEO's Design Thinking for Educators toolkit (IDEO, 2012) underpins the user profile and ideation activities in Activity 2. Williams (2011) cautions that technology education tasks risk becoming shallow making exercises without sufficient emphasis on the design reasoning process; this task addresses that risk by requiring students to document and justify every design decision before building.</p>
+      </div>
+
+      <div class="theory-block">
+        <h4><span class="theory-icon">📈</span> Bloom's Taxonomy: Cognitive Progression</h4>
+        <p>The three activities deliberately scaffold through Bloom's revised taxonomy (Anderson & Krathwohl, 2001): Activity 1 targets <em>Remember and Understand</em> (identifying material properties); Activity 2 targets <em>Analyse and Evaluate</em> (comparing designs using PMI); Activity 3 targets <em>Create</em> (building and iterating a designed solution). This progression ensures depth of learning, not surface engagement.</p>
+      </div>
+
+      <div class="theory-block">
+        <h4><span class="theory-icon">🤝</span> Vygotsky's Zone of Proximal Development</h4>
+        <p>Scaffolding is built into each activity: structured journals and comparison tables (Activity 1), the user card and PMI framework (Activity 2), and the step-by-step build plan and observation sheet (Activity 3) all reduce cognitive load at the appropriate points. Peer review using "Two Stars and a Wish" in Activity 2 positions more capable peers as collaborative support, consistent with ZPD principles (Vygotsky, 1978).</p>
+      </div>
+
+      <div class="theory-block">
+        <h4><span class="theory-icon">🧠</span> Gardner's Multiple Intelligences</h4>
+        <p>Gardner's (1983) theory of Multiple Intelligences holds that learners have different cognitive strengths that are not captured by a single measure of intelligence. This task is deliberately designed to provide multiple modalities for demonstrating understanding:</p>
+        <ul style="margin-top:10px;">
+          <li><strong>Spatial intelligence</strong>: annotated design drawings and scale sketching (Activity 2)</li>
+          <li><strong>Bodily-kinaesthetic intelligence</strong>: hands-on model construction and materials testing (Activity 3)</li>
+          <li><strong>Logical-mathematical intelligence</strong>: materials data collection, scale calculations and structured testing (Activities 1 and 3)</li>
+          <li><strong>Linguistic intelligence</strong>: evaluation report, design journal, and oral presentation</li>
+          <li><strong>Interpersonal intelligence</strong>: user profiling, peer critique using "Two Stars and a Wish," and collaborative building roles</li>
+          <li><strong>Naturalist intelligence</strong>: investigation of sustainable and eco-friendly materials and their environmental impact</li>
+        </ul>
+        <p style="margin-top:10px;">By providing assessment pathways across multiple intelligences, the task creates genuine opportunities for a wide range of learners to excel, particularly students who may struggle with traditional written assessment formats.</p>
+      </div>
+
+      <h3>Differentiation & Inclusivity</h3>
+      <ul>
+        <li><strong>Extension:</strong> Students calculate real cost estimates for their materials and consider the feasibility of full-scale construction.</li>
+        <li><strong>Support:</strong> Pre-populated journal templates with sentence starters and material property vocabulary cards provided.</li>
+        <li><strong>EAL/D students:</strong> Visual word walls for material property vocabulary; sentence frames for evaluation writing.</li>
+        <li><strong>Students with physical needs:</strong> Larger-scale model-building materials and collaborative building roles allow full participation.</li>
+        <li><strong>Multiple Intelligences (Gardner):</strong> The task spans spatial (design drawing), bodily-kinaesthetic (model building), logical-mathematical (testing and scale), linguistic (evaluation report), and interpersonal (peer critique and presentation).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 6: PART B REFLECTION ══ -->
+  <section id="reflection" class="section">
+    <div class="page-header">
+      <p class="eyebrow">Part B</p>
+      <h2>Critical Reflection</h2>
+      <p>A reflective analysis of how this PBL task is underpinned by learning theory, design thinking, and effective pedagogical practice.</p>
+    </div>
+    <div class="content-area">
+
+      <div style="background:var(--green);border-radius:10px;padding:22px;margin-bottom:28px;">
+        <p style="color:rgba(255,255,255,0.85);font-size:15px;line-height:1.75;margin:0 0 10px;">This reflection critically examines the theoretical foundations informing the <em>Build It Better</em> PBL task. It draws on peer-reviewed literature and key frameworks from the unit to articulate how <strong style="color:var(--yellow);">Project-Based Learning</strong>, <strong style="color:var(--yellow);">Design Thinking</strong>, and supporting educational theories are embedded in the task. (~400 words)</p>
+        <p style="color:rgba(255,255,255,0.6);font-size:13px;margin:0;font-style:italic;">Assessment as Learning: Before reading, consider: how do you currently understand PBL? After reading, return to that question and note what has shifted in your thinking.</p>
+      </div>
+
+      <div style="background:var(--white);border:1.5px solid #E0D9CE;border-radius:10px;overflow:hidden;margin-bottom:20px;">
+        <div style="background:var(--light);padding:14px 20px;display:flex;align-items:center;gap:10px;">
+          <div style="width:28px;height:28px;background:var(--green);color:var(--yellow);border-radius:50%;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+          <h4 style="font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:var(--green);margin:0;">Project-Based Learning as the Structural Framework</h4>
+        </div>
+        <div style="padding:20px;">
+          <p>The <em>Build It Better</em> task is explicitly structured around the Gold Standard PBL framework developed by the Buck Institute for Education (Larmer, Mergendoller &amp; Boss, 2015). PBL is most effective when students engage in a sustained, collaborative investigation of a meaningful real-world problem (Krajcik &amp; Shin, 2014), a condition satisfied through the Broken Hill bus shelter scenario. Each of the seven Gold Standard design elements is traceable in the task: the driving question anchors Section 1; sustained inquiry spans three sequenced activities; authenticity is established through a genuine community context; and a public product closes the learning cycle. Reflection is embedded at the close of each activity rather than treated as supplementary, consistent with Thomas's (2000) argument that reflection is essential to PBL's effectiveness.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:1.5px solid #E0D9CE;border-radius:10px;overflow:hidden;margin-bottom:20px;">
+        <div style="background:var(--light);padding:14px 20px;display:flex;align-items:center;gap:10px;">
+          <div style="width:28px;height:28px;background:var(--green);color:var(--yellow);border-radius:50%;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+          <h4 style="font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:var(--green);margin:0;">Design Thinking as Cognitive Scaffold</h4>
+        </div>
+        <div style="padding:20px;">
+          <p>Design Thinking provides the internal cognitive architecture of Activity 2. Brown's (2009) articulation of Design Thinking as an iterative, human-centred process is directly realised through the user profile activity (Empathise), the PMI evaluation of sketches (Evaluate), and the annotated final drawing (Develop). This ensures students design for user need rather than in the abstract, developing transferable design reasoning skills that extend beyond the immediate task.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:1.5px solid #E0D9CE;border-radius:10px;overflow:hidden;margin-bottom:20px;">
+        <div style="background:var(--light);padding:14px 20px;display:flex;align-items:center;gap:10px;">
+          <div style="width:28px;height:28px;background:var(--green);color:var(--yellow);border-radius:50%;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+          <h4 style="font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:var(--green);margin:0;">Bloom's Taxonomy and Cognitive Progression</h4>
+        </div>
+        <div style="padding:20px;">
+          <p>A deliberate cognitive progression maps across the three activities to Bloom's revised taxonomy (Anderson &amp; Krathwohl, 2001). Activity 1 targets <em>Remember</em> and <em>Understand</em>; Activity 2 shifts to <em>Analyse</em> and <em>Evaluate</em>; Activity 3 reaches <em>Create</em>. This scaffolding prevents the common PBL failure described by Thomas (2000), where students are asked to create before developing sufficient conceptual foundations, leading to superficial outputs rather than genuine understanding.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:1.5px solid #E0D9CE;border-radius:10px;overflow:hidden;margin-bottom:20px;">
+        <div style="background:var(--light);padding:14px 20px;display:flex;align-items:center;gap:10px;">
+          <div style="width:28px;height:28px;background:var(--green);color:var(--yellow);border-radius:50%;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+          <h4 style="font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:var(--green);margin:0;">Vygotsky, Scaffolding and Inclusivity</h4>
+        </div>
+        <div style="padding:20px;">
+          <p>Vygotsky's (1978) Zone of Proximal Development underpins the scaffolding strategy throughout. Structured journal templates, PMI frameworks, and construction proformas reduce cognitive load at critical points, allowing students to operate at the upper edge of their capability. Gardner's (1983) theory of Multiple Intelligences further informs the multi-modal final product suite (physical model, oral presentation, written evaluation), ensuring students can demonstrate understanding through their strongest modality.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:1.5px solid #E0D9CE;border-radius:10px;overflow:hidden;margin-bottom:20px;">
+        <div style="background:var(--light);padding:14px 20px;display:flex;align-items:center;gap:10px;">
+          <div style="width:28px;height:28px;background:var(--green);color:var(--yellow);border-radius:50%;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>
+          <h4 style="font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:var(--green);margin:0;">Preservice Teacher Self-Reflection</h4>
+        </div>
+        <div style="padding:20px;">
+          <p>Designing this task clarified that curriculum alignment and theoretical grounding are not competing demands; they are mutually reinforcing. The NESA Design and Production skills framework provided the structure; learning theory provided the rationale for each instructional decision within it. The most significant insight is that effective PBL requires working backwards: beginning with the authentic problem and the desired cognitive outcomes, then designing conditions for those outcomes to emerge. If extending this task, I would build in a genuine community feedback loop where students share designs with a Broken Hill representative via video call, deepening the authenticity that Larmer et al. (2015) identify as a defining feature of high-quality PBL.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ SECTION 7: REFERENCES ══ -->
+  <section id="references" class="section">
+    <div class="page-header">
+      <p class="eyebrow">References</p>
+      <h2>APA7 Reference List</h2>
+      <p>All sources referenced throughout this PBL resource.</p>
+    </div>
+    <div class="content-area">
+      <p style="color:var(--mid); margin-bottom:24px;"><em>References follow APA 7th edition formatting. In-text citations appear throughout each section.</em></p>
+
+      <ul class="ref-list">
+        <li>Anderson, L. W., & Krathwohl, D. R. (Eds.). (2001). <em>A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives.</em> Longman.</li>
+        <li>Brown, T. (2009). <em>Change by design: How design thinking transforms organisations and inspires innovation.</em> HarperBusiness.</li>
+        <li>Gardner, H. (1983). <em>Frames of mind: The theory of multiple intelligences.</em> Basic Books.</li>
+        <li>IDEO. (2012). <em>Design thinking for educators toolkit</em> (2nd ed.). IDEO. https://www.ideo.com/post/design-thinking-for-educators</li>
+        <li>Krajcik, J. S., & Shin, N. (2014). Project-based learning. In R. K. Sawyer (Ed.), <em>The Cambridge handbook of the learning sciences</em> (2nd ed., pp. 275–297). Cambridge University Press.</li>
+        <li>Larmer, J., Mergendoller, J., & Boss, S. (2015). <em>Setting the standard for project based learning: A proven approach to rigorous classroom instruction.</em> ASCD.</li>
+        <li>NSW Education Standards Authority. (2017). <em>Science and technology K–6 syllabus.</em> NESA. https://curriculum.nesa.nsw.edu.au/learning-areas/science/science-and-technology-k-6-2017</li>
+        <li>Thomas, J. W. (2000). <em>A review of research on project-based learning.</em> The Autodesk Foundation.</li>
+        <li>Vygotsky, L. S. (1978). <em>Mind in society: The development of higher psychological processes.</em> Harvard University Press.</li>
+        <li>Williams, P. J. (2011). STEM education: Proceed with caution. <em>Design and Technology Education: An International Journal, 16</em>(1), 26–35.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const links = document.querySelectorAll('.nav-link');
+    links.forEach(l => {
+      if (l.getAttribute('onclick') && l.getAttribute('onclick').includes(id)) {
+        l.classList.add('active');
+      }
+    });
+    window.scrollTo(0, 0);
+    closeSidebar();
+  }
+
+  function showActivity(id) {
+    document.querySelectorAll('.act-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.act-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleDrawer() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('drawerOverlay');
+    const hamburger = document.getElementById('hamburger');
+    if (sidebar.classList.contains('open')) {
+      closeSidebar();
+    } else {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
+      hamburger.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('drawerOverlay');
+    const hamburger = document.getElementById('hamburger');
+    if (!sidebar) return;
+    sidebar.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+    if (hamburger) hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+</script>
+</body>
+</html>
